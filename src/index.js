@@ -34,7 +34,10 @@ function icon(name, size) {
     trash: '<path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     external: '<path d="M14 3h7v7m-1-6-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>',\n    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',\n    close: '<path d="m6 6 12 12M18 6 6 18"/>',\n    warning: '<path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/>'
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    warning: '<path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/>'
   };
   return '<svg ' + common + '>' + (paths[name] || paths.arrow) + '</svg>';
 }
