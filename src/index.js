@@ -167,7 +167,7 @@ function safeRedirect(url, tab, saved) {
 function bytesToBase64Url(bytes) {
   let binary = "";
   for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 function base64UrlToString(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
@@ -185,7 +185,7 @@ async function createSession(env) {
 }
 async function validSession(request, env) {
   const cookie = request.headers.get("Cookie") || "";
-  const match = cookie.match(/(?:^|;\\s*)comic_admin=([^;]+)/);
+  const match = cookie.match(/(?:^|;\s*)comic_admin=([^;]+)/);
   if (!match || !env.SESSION_SECRET) return false;
   const parts = match[1].split(".");
   if (parts.length !== 2) return false;
