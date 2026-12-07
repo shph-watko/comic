@@ -1,6 +1,6 @@
 # COMIC
 
-A dark editorial-style comic presentation website built on Cloudflare Workers.
+A contemporary exhibition-catalogue style comic presentation website built on Cloudflare Workers, with a typographic grid, original graphic artwork, Noto Sans Thai / Manrope typography, SVG iconography, and an accessible centered modal system.
 
 ## Production
 
@@ -26,6 +26,14 @@ A dark editorial-style comic presentation website built on Cloudflare Workers.
 - `/comic`: Comic details and episode list.
 - `/read/:slug`: Vertical comic reader.
 - `/dadhboard`: Admin login and dashboard (single access-code field).
+
+## Design system
+
+- Thai font: Noto Sans Thai (no TH Sarabun).
+- Latin font: Manrope.
+- Interface icons: inline SVG, no emoji stickers.
+- Confirmation and status dialogs: centered custom modal with keyboard focus management; no SweetAlert2 or native browser confirm dialogs.
+- Visual direction: Marginalia / Contemporary Exhibition Catalogue, using a graphite, porcelain, and acid-lime palette with original screen-print inspired vector artwork.
 
 ## Admin features
 
