@@ -93,12 +93,12 @@ function videoMarkup(url, poster) {
   const safe = String(url || "");
   const posterAttr = poster ? ' poster="' + escapeHtml(poster) + '"' : "";
   if (!safe) return '<div class="video-placeholder">TEASER PREVIEW</div>';
-  if (/youtube\\.com\\/watch\\?v=|youtu\\.be\\//i.test(safe)) {
+  if (/youtube\.com\/watch\?v=|youtu\.be\//i.test(safe)) {
     let id = "";
     try { const parsed = new URL(safe); id = parsed.hostname.includes("youtu.be") ? parsed.pathname.slice(1) : parsed.searchParams.get("v"); } catch (e) {}
     if (id) return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '" title="Teaser video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
   }
-  if (/\\.mp4($|\\?)/i.test(safe) || /\\.webm($|\\?)/i.test(safe) || safe.indexOf("/media/") === 0) return '<video controls preload="metadata"' + posterAttr + ' src="' + escapeHtml(safe) + '"></video>';
+  if (/\.mp4($|\?)/i.test(safe) || /\.webm($|\?)/i.test(safe) || safe.indexOf("/media/") === 0) return '<video controls preload="metadata"' + posterAttr + ' src="' + escapeHtml(safe) + '"></video>';
   return '<a class="text-link" href="' + escapeHtml(safe) + '" target="_blank" rel="noopener">เปิดวิดีโอตัวอย่าง ' + icon("external", 16) + '</a>';
 }
 function renderTeaser(settings, teasers) {
